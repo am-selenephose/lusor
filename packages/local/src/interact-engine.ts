@@ -537,9 +537,10 @@ function hasValidFrame(frame: InteractFrame | null | undefined, size: InteractSi
   if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(w) || !Number.isFinite(h)) return false;
   if (w <= 0 || h <= 0) return false;
   if (size && size.width > 0 && size.height > 0) {
-    const cx = x + w / 2;
-    const cy = y + h / 2;
-    if (cx < 0 || cy < 0 || cx > size.width || cy > size.height) return false;
+    // Validate the actual rounded tap point, not the pre-rounded midpoint.
+    // Pixel coordinates equal to the screen width/height are off-screen.
+    const point = frameCenter(frame);
+    if (point.x < 0 || point.y < 0 || point.x >= size.width || point.y >= size.height) return false;
   }
   return true;
 }
