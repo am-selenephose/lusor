@@ -37,7 +37,7 @@ Result: 5 of 5 tasks passed after correction to our verification harness. Live r
 
 ## Exact commands and execution receipts
 
-Commands appear in their original run order. Each elapsed duration is from an individual CLI call, excluding pauses between calls and network wait loops.
+Commands appear in their original run order. Each elapsed duration is from an individual CLI call, excluding pauses between calls and network wait loops. Commands are rendered with POSIX shell-safe quoting using Python shlex.join; verify every URL is passed as one argv item, not split at an ampersand. Snapshot refs such as e46 are session-dependent and must be reselected from a fresh snapshot when replaying on another device.
 
 ### T1-named-directions-mode-switch
 
@@ -45,7 +45,7 @@ Objective: Compare Times Square to Central Park Zoo by driving and transit. Stat
 
 | # | CLI command | Exit code | Duration (ms) |
 | ---: | --- | ---: | ---: |
-| 1 | `phone open https://www.google.com/maps/dir/?api=1&origin=Times+Square+New+York&destination=Central+Park+Zoo+New+York&travelmode=driving --platform android --json` | 0 | 668 |
+| 1 | `phone open 'https://www.google.com/maps/dir/?api=1&origin=Times+Square+New+York&destination=Central+Park+Zoo+New+York&travelmode=driving' --platform android --json` | 0 | 668 |
 | 2 | `phone snapshot --platform android --json` | 0 | 481 |
 | 3 | `phone snapshot --platform android --json` | 0 | 1436 |
 | 4 | `phone snapshot --platform android --json` | 0 | 1401 |
@@ -61,7 +61,7 @@ Objective: Compare Grand Central to Brooklyn Bridge by walking and transit. Stat
 
 | # | CLI command | Exit code | Duration (ms) |
 | ---: | --- | ---: | ---: |
-| 1 | `phone open https://www.google.com/maps/dir/?api=1&origin=Grand+Central+Terminal+New+York&destination=Brooklyn+Bridge+New+York&travelmode=walking --platform android --json` | 0 | 430 |
+| 1 | `phone open 'https://www.google.com/maps/dir/?api=1&origin=Grand+Central+Terminal+New+York&destination=Brooklyn+Bridge+New+York&travelmode=walking' --platform android --json` | 0 | 430 |
 | 2 | `phone snapshot --platform android --json` | 0 | 550 |
 | 3 | `phone snapshot --platform android --json` | 0 | 752 |
 | 4 | `phone snapshot --platform android --json` | 0 | 500 |
@@ -75,7 +75,7 @@ Objective: Verify Times Square via Grand Central to Central Park Zoo and unsuppo
 
 | # | CLI command | Exit code | Duration (ms) |
 | ---: | --- | ---: | ---: |
-| 1 | `phone open https://www.google.com/maps/dir/?api=1&origin=Times+Square+New+York&destination=Central+Park+Zoo+New+York&travelmode=driving&waypoints=Grand+Central+Terminal+New+York --platform android --json` | 0 | 439 |
+| 1 | `phone open 'https://www.google.com/maps/dir/?api=1&origin=Times+Square+New+York&destination=Central+Park+Zoo+New+York&travelmode=driving&waypoints=Grand+Central+Terminal+New+York' --platform android --json` | 0 | 439 |
 | 2 | `phone snapshot --platform android --json` | 0 | 496 |
 | 3 | `phone snapshot --platform android --json` | 0 | 842 |
 
@@ -85,7 +85,7 @@ Objective: Swap named route start and destination, verify reversal. Status: PASS
 
 | # | CLI command | Exit code | Duration (ms) |
 | ---: | --- | ---: | ---: |
-| 1 | `phone open https://www.google.com/maps/dir/?api=1&origin=Grand+Central+Terminal+New+York&destination=Brooklyn+Bridge+New+York&travelmode=transit --platform android --json` | 0 | 451 |
+| 1 | `phone open 'https://www.google.com/maps/dir/?api=1&origin=Grand+Central+Terminal+New+York&destination=Brooklyn+Bridge+New+York&travelmode=transit' --platform android --json` | 0 | 451 |
 | 2 | `phone snapshot --platform android --json` | 0 | 529 |
 | 3 | `phone snapshot --platform android --json` | 0 | 824 |
 | 4 | `phone snapshot --platform android --json` | 0 | 418 |
@@ -98,7 +98,7 @@ Objective: Inspect a public museum's rating and wheelchair marker signed out. St
 
 | # | CLI command | Exit code | Duration (ms) |
 | ---: | --- | ---: | ---: |
-| 1 | `phone open https://www.google.com/maps/search/?api=1&query=Metropolitan+Museum+of+Art+New+York --platform android --json` | 0 | 522 |
+| 1 | `phone open 'https://www.google.com/maps/search/?api=1&query=Metropolitan+Museum+of+Art+New+York' --platform android --json` | 0 | 522 |
 | 2 | `phone snapshot --platform android --json` | 0 | 708 |
 | 3 | `phone snapshot --platform android --json` | 0 | 1586 |
 
